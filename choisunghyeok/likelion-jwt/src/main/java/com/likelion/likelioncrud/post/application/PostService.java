@@ -8,17 +8,13 @@ import com.likelion.likelioncrud.member.domain.repository.MemberRepository;
 import com.likelion.likelioncrud.post.api.dto.request.PostSaveRequestDto;
 import com.likelion.likelioncrud.post.api.dto.request.PostUpdateRequestDto;
 import com.likelion.likelioncrud.post.api.dto.response.PostInfoResponseDto;
-import com.likelion.likelioncrud.post.api.dto.response.PostListResponseDto;
 import com.likelion.likelioncrud.post.domain.Post;
 import com.likelion.likelioncrud.post.domain.repository.PostRepository;
 import lombok.RequiredArgsConstructor;
-import org.apache.tomcat.util.net.openssl.ciphers.Authentication;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -118,16 +114,15 @@ public class PostService {
                     ErrorCode.FORBIDDEN_EXCEPTION.getMessage()
             );
         }
-     }
+    }
 
      // 본인 확인
-private void checkPostOwner(Member member, Post post) {
+    private void checkPostOwner(Member member, Post post) {
         if (!post.getMember().getMemberId().equals(member.getMemberId())) {
             throw  new BusinessException(
                     ErrorCode.FORBIDDEN_EXCEPTION,
                     ErrorCode.FORBIDDEN_EXCEPTION.getMessage()
             );
         }
-}
-
+    }
 }
